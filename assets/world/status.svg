@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 23" width="1200" height="69" shape-rendering="crispEdges">
+  <title>Hearts, emerald, golden apples and experience bar</title>
+  <defs>
+    <g id="heart">
+      <path fill="#2b1724" d="M1 1h1V0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1z"/>
+      <path fill="#b52439" d="M1 2h1V1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1z"/>
+      <path fill="#f53c39" d="M1 2h1V1h3v1h1v1h1V2h1V1h2v1h1v3h-1v1H9v1H8v1H7v1H5V8H4V7H3V6H2V5H1z"/>
+      <path fill="#fff3da" d="M2 2h2v1H3v1H2z"/>
+    </g>
+    <g id="apple">
+      <path fill="#41271f" d="M1 4h1V3h3v1h1V2H5V0h2v2h1V1h3v2h-1v1h2v1h1v5h-1v2h-2v1H7v-1H6v1H3v-1H1v-2H0V5h1z"/>
+      <path fill="#6bb144" d="M8 2h2v1H8z"/>
+      <path fill="#d57613" d="M1 5h1V4h3v1h3V4h2v1h2v5h-1v1h-1v1H7v-1H6v1H3v-1H2v-1H1z"/>
+      <path fill="#ffc127" d="M1 5h1V4h3v1h3V4h2v2h1v3h-1v1H8v1H4v-1H2V9H1z"/>
+      <path fill="#fff49c" d="M2 5h3v1H3v2H2zM8 5h1v1H8z"/>
+    </g>
+    <pattern id="health" width="16" height="16" patternUnits="userSpaceOnUse">
+      <use href="#heart" x="1" y="2"/>
+    </pattern>
+    <pattern id="food" width="16" height="16" patternUnits="userSpaceOnUse">
+      <use href="#apple" x="2" y="1"/>
+    </pattern>
+    <pattern id="xp" width="20" height="5" patternUnits="userSpaceOnUse">
+      <path fill="#568925" d="M1 0h19v5H1z"/>
+      <path fill="#9ddd37" d="M1 3h19v2H1z"/>
+      <path fill="#cef470" d="M1 3h19v1H1z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#health)" d="M0 0h160v16H0z"/>
+  <path fill="url(#food)" d="M240 0h160v16H240z"/>
+  <path fill="#183f33" d="M197 0h6v1h2v2h1v9h-1v2h-2v1h-6v-1h-2v-2h-1V3h1V1h2z"/>
+  <path fill="#16ae69" d="M197 1h6v1h1v1h1v9h-1v1h-1v1h-6v-1h-1v-1h-1V3h1V2h1z"/>
+  <path fill="#81ffbd" d="M197 1h6v2h-5v8h-2V3h1z"/>
+  <path fill="#087b53" d="M202 4h2v8h-1v1h-5v-2h4z"/>
+  <path fill="#f0ffe8" d="M197 2h3v1h-2v2h-1z"/>
+  <path fill="#242927" d="M0 17h400v5H0z"/>
+  <path fill="url(#xp)" d="M0 18h399v3H0z"/>
+</svg>
