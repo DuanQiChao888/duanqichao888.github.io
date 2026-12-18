@@ -18,8 +18,8 @@
     try { savedWorld = localStorage.getItem('world'); } catch {}
     document.documentElement.dataset.world = savedWorld || (systemTheme.matches ? 'night' : 'day');
   </script>
-  <script src="assets/site.js?v=academic" defer></script>
-  <link rel="stylesheet" href="assets/style.css?v=academic" />
+  <script src="assets/site.js?v=achievements" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=achievements" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -70,53 +70,149 @@
   </header>
   <main class="wrap">
     <header id="biography">
-      <h1>段启超 <span lang="en">Qichao Duan</span></h1>
-      <p class="role">中国科学技术大学 · 电子信息硕士研究生</p>
-      <p>我研究计算机视觉，做过交通标志检测和图像隐写检测。最近我在做单图三维重建，想弄清楚模型还原物体背面时，哪些细节能从输入的那张照片里得到验证。</p>
+      <div class="identity">
+        <h1>段启超 <span lang="en">Qichao Duan</span></h1>
+        <p class="role">中国科学技术大学<span>电子信息硕士研究生</span></p>
+        <p class="interests">研究兴趣包括计算机视觉、三维重建和图像隐写检测。</p>
+      </div>
       <div class="links">
-        <a href="https://github.com/DuanQiChao888">GitHub ↗</a>
-        <a href="assets/Duan_Qichao_CV_2026_08_18.pdf" rel="nofollow" download>中文简历（PDF）</a>
-        <a href="#contact">联系我</a>
+        <a href="https://github.com/DuanQiChao888"><img src="assets/world/items/explorer.svg" alt="" />GitHub ↗</a>
+        <a href="assets/Duan_Qichao_CV_2026_08_18.pdf" rel="nofollow" download><img src="assets/world/items/scroll.svg" alt="" />中文简历<span>（PDF）</span></a>
+        <a href="#contact"><img src="assets/world/items/letter.svg" alt="" />联系我</a>
+      </div>
+      <div class="portrait">
+        <img src="assets/profile.svg" alt="段启超的素描头像" width="270" height="336" />
+        <img src="assets/world/items/gem.svg" width="26" height="26" alt="" />
       </div>
     </header>
 
     <section id="education">
       <h2><img src="assets/world/items/book.svg" alt="" />教育经历</h2>
-      <div>
+      <div class="schools">
         <div class="school">
           <h3>中国科学技术大学</h3>
+          <p>电子信息硕士研究生 · 保研（预推免）</p>
           <span class="meta">2026 至今</span>
-          <p>电子信息 · 硕士研究生 · 保研（预推免）</p>
         </div>
         <div class="school">
           <h3>华中农业大学</h3>
+          <p>信息学院 · 信息与计算科学 · 学士<span class="advisor">科研指导 <a href="https://eriche2016.github.io/">何新卫 ↗</a></span></p>
           <span class="meta">2022 至 2026</span>
-          <p>信息学院 · 信息与计算科学 · 学士</p>
-          <p class="meta">本科科研指导　<a href="https://eriche2016.github.io/">何新卫 ↗</a></p>
         </div>
       </div>
     </section>
 
-    <section id="honors">
-      <h2><img src="assets/world/items/trophy.svg" alt="" />荣誉与奖励</h2>
-      <div>
-        <h3>华中农业大学校内荣誉</h3>
-        <ul>
-          <li>优秀毕业生、毕业生三好学生</li>
-          <li>校级三好学生、优秀学委、优秀寝室长、<span>优秀团员、优秀志愿者</span></li>
-          <li>本科毕业论文创新奖、本科毕业优秀论文</li>
-        </ul>
-        <h3>竞赛获奖</h3>
-        <ul>
-          <li>2025 年中国机器人及人工智能大赛湖北省优秀奖（队长、计算机视觉模块负责人）</li>
-          <li>2025 年“挑战杯”全国大学生课外学术<span>科技作品竞赛优秀奖</span>（核心算法设计）</li>
-          <li>2025 年蓝桥杯全国软件和信息技术<span>专业人才大赛湖北省优秀奖</span>（队长）</li>
-          <li>2025 年全国大学生英语竞赛（NECCS）<span>C 类二等奖</span></li>
-          <li>2024 年美国大学生数学建模竞赛（MCM/ICM）S 奖（队长）</li>
-          <li>2023 年全国大学生英语听力大赛一等奖</li>
-          <li>华中农业大学“神农杯”三等奖<span>（垃圾分类识别系统）</span></li>
-        </ul>
+    <section id="honors" aria-labelledby="honors-title">
+      <div class="album-head">
+        <h2 id="honors-title"><img src="assets/world/items/trophy.svg" alt="" />荣誉与奖励</h2>
+        <div class="filters" role="group" aria-label="筛选成就" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="campus" aria-pressed="false">校内荣誉</button>
+          <button type="button" data-filter="contest" aria-pressed="false">竞赛获奖</button>
+        </div>
+        <div class="progress" hidden>
+          <span class="xp" aria-hidden="true"></span>
+          <span id="collected" role="status"></span>
+        </div>
       </div>
+      <ul class="album" aria-label="成就收藏">
+        <li data-kind="campus">
+          <span class="slot"><img src="assets/world/items/trophy.svg" alt="" /></span>
+          <span class="award-name"><b>优秀毕业生</b></span>
+          <span class="record">华中农业大学 · 毕业荣誉</span>
+        </li>
+        <li data-kind="campus">
+          <span class="slot"><img src="assets/world/items/gem.svg" alt="" /></span>
+          <span class="award-name"><b>毕业生<wbr>三好学生</b></span>
+          <span class="record">华中农业大学 · 毕业荣誉</span>
+        </li>
+        <li data-kind="campus" data-related="#thesis">
+          <span class="slot"><img src="assets/world/items/scroll.svg" alt="" /></span>
+          <span class="award-name"><b>本科毕业论文<wbr>创新奖</b></span>
+          <span class="record">华中农业大学 · 毕业论文</span>
+        </li>
+        <li data-kind="campus" data-related="#thesis">
+          <span class="slot"><img src="assets/world/items/book.svg" alt="" /></span>
+          <span class="award-name"><b>本科毕业<wbr>优秀论文</b></span>
+          <span class="record">华中农业大学 · 毕业论文</span>
+        </li>
+        <li data-kind="campus">
+          <span class="slot"><img src="assets/world/items/pearl.svg" alt="" /></span>
+          <span class="award-name"><b>校级三好学生</b></span>
+          <span class="record">华中农业大学 · 综合荣誉</span>
+        </li>
+        <li data-kind="campus">
+          <span class="slot"><img src="assets/world/items/compass.svg" alt="" /></span>
+          <span class="award-name"><b>优秀学委</b></span>
+          <span class="record">华中农业大学 · 学生工作</span>
+        </li>
+        <li data-kind="campus">
+          <span class="slot"><img src="assets/world/items/chest.svg" alt="" /></span>
+          <span class="award-name"><b>优秀寝室长</b></span>
+          <span class="record">华中农业大学 · 学生工作</span>
+        </li>
+        <li data-kind="campus">
+          <span class="slot"><img src="assets/world/items/banner.svg" alt="" /></span>
+          <span class="award-name"><b>优秀团员</b></span>
+          <span class="record">华中农业大学 · 共青团工作</span>
+        </li>
+        <li data-kind="campus">
+          <span class="slot"><img src="assets/world/items/sapling.svg" alt="" /></span>
+          <span class="award-name"><b>优秀志愿者</b></span>
+          <span class="record">华中农业大学 · 志愿服务</span>
+        </li>
+        <li data-kind="contest">
+          <span class="slot"><img src="assets/world/items/torch.svg" alt="" /></span>
+          <span class="award-name"><b>机器人及<wbr>人工智能大赛</b><small><span>湖北省优秀奖</span></small></span>
+          <span class="record">2025 年中国机器人及人工智能大赛<span>队长、计算机视觉模块负责人</span></span>
+        </li>
+        <li data-kind="contest">
+          <span class="slot"><img src="assets/world/items/target.svg" alt="" /></span>
+          <span class="award-name"><b>挑战杯</b><small><span>优秀奖</span></small></span>
+          <span class="record">2025 年“挑战杯”全国大学生课外学术科技作品竞赛<span>核心算法设计</span></span>
+        </li>
+        <li data-kind="contest">
+          <span class="slot"><img src="assets/world/items/pickaxe.svg" alt="" /></span>
+          <span class="award-name"><b>蓝桥杯</b><small><span>湖北省优秀奖</span></small></span>
+          <span class="record">2025 年蓝桥杯全国软件和信息技术专业人才大赛<span>队长</span></span>
+        </li>
+        <li data-kind="contest">
+          <span class="slot"><img src="assets/world/items/letter.svg" alt="" /></span>
+          <span class="award-name"><b>全国大学生<wbr>英语竞赛</b><small><span>C 类二等奖</span></small></span>
+          <span class="record">2025 年全国大学生英语竞赛（NECCS）</span>
+        </li>
+        <li data-kind="contest">
+          <span class="slot"><img src="assets/world/items/table.svg" alt="" /></span>
+          <span class="award-name"><b>美国大学生<wbr>数学建模竞赛</b><small><span>S 奖</span></small></span>
+          <span class="record">2024 年美国大学生数学建模竞赛（MCM/ICM）<span>队长</span></span>
+        </li>
+        <li data-kind="contest">
+          <span class="slot"><img src="assets/world/items/potion.svg" alt="" /></span>
+          <span class="award-name"><b>全国大学生<wbr>英语听力大赛</b><small><span>一等奖</span></small></span>
+          <span class="record">2023 年全国大学生英语听力大赛</span>
+        </li>
+        <li data-kind="contest">
+          <span class="slot"><img src="assets/world/items/grass.svg" alt="" /></span>
+          <span class="award-name"><b>神农杯</b><small><span>三等奖</span></small></span>
+          <span class="record">华中农业大学“神农杯”<span>垃圾分类识别系统 · 图像识别流程的实现与调试</span></span>
+        </li>
+      </ul>
+      <dialog id="achievement" aria-labelledby="award-title" aria-describedby="award-description">
+        <div class="notice">
+          <span class="slot"><img alt="" /></span>
+          <div>
+            <p class="unlocked">成就已解锁！</p>
+            <h3 id="award-title"></h3>
+          </div>
+          <button type="button" class="dismiss" aria-label="关闭成就详情">×</button>
+        </div>
+        <div id="award-description"></div>
+        <div class="pager">
+          <button type="button" data-step="-1">← 上一项</button>
+          <span aria-live="polite"></span>
+          <button type="button" data-step="1">下一项 →</button>
+        </div>
+      </dialog>
     </section>
 
     <section id="projects">
@@ -130,7 +226,7 @@
             <a href="https://github.com/DuanQiChao888/single-view-3d-geometry/blob/main/REPRODUCE.md">复现实验 ↗</a>
           </div>
           <details class="workbench">
-            <summary>查看三组实验</summary>
+            <summary><img src="assets/world/items/table.svg" alt="" />查看三组实验</summary>
             <ul>
               <li><a href="https://github.com/DuanQiChao888/single-view-3d-geometry/tree/main/geometry">轮廓几何 ↗</a>增加观察角度，能消除哪些形状歧义？</li>
               <li><a href="https://github.com/DuanQiChao888/single-view-3d-geometry/tree/main/depth">单目深度 ↗</a>改变物体表面的明暗，深度预测会怎样变化？</li>
@@ -152,11 +248,11 @@
           <p>参与基于提示学习的异常检测实验，使用 PyTorch 实现模型，对比注意力模块在少样本设置下的作用。</p>
         </article>
         <details>
-          <summary>其他项目与实践</summary>
+          <summary><img src="assets/world/items/chest.svg" alt="" />其他项目与实践</summary>
           <ul>
             <li><strong>动物关键点检测</strong>　探索视觉语言模型中的语义信息能否帮助定位动物姿态关键点。</li>
             <li><strong><a href="https://github.com/DuanQiChao888/kaggle-CIFAR-10-Object-Recognition-in-Images">CIFAR-10 图像分类 ↗</a></strong>　用 Transformer 融合两路 ResNet34 提取的图像特征。</li>
-            <li><strong><a href="https://github.com/DuanQiChao888/Application-of-Cluster-Analysis-to-the-Evaluation-of-College-Students-Comprehensive-Quality">本科毕业设计 ↗</a></strong>　比较三学年综合素质评价数据的聚类方法，并用重采样检验分组的稳定性。</li>
+            <li><strong><a id="thesis" href="https://github.com/DuanQiChao888/Application-of-Cluster-Analysis-to-the-Evaluation-of-College-Students-Comprehensive-Quality">本科毕业设计 ↗</a></strong>　比较三学年综合素质评价数据的聚类方法，并用重采样检验分组的稳定性。</li>
             <li><strong>扶沟县财政局</strong>　实习期间清洗和整理预算数据，参与预算预测建模。</li>
             <li><strong>垃圾分类识别系统</strong>　负责图像识别流程的实现与调试，项目获华中农业大学“神农杯”三等奖。</li>
           </ul>
@@ -199,7 +295,7 @@
   </main>
   <footer class="wrap">
     <span>© 段启超 · Qichao Duan</span>
-    <a href="#top">回到顶部 ↑</a>
+    <a href="#top"><img src="assets/world/items/compass.svg" alt="" />回到顶部 ↑</a>
   </footer>
 </body>
 </html>
