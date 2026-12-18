@@ -11,19 +11,15 @@
   <meta property="og:title" content="段启超 Qichao Duan | 计算机视觉" />
   <meta property="og:description" content="中国科学技术大学电子信息硕士研究生。论文、开源实验与联系方式。" />
   <meta property="og:url" content="https://duanqichao888.github.io/" />
-  <meta property="og:image" content="https://duanqichao888.github.io/assets/world/overworld-day.webp" />
-  <meta property="og:image:alt" content="Qichao Duan · 方块山谷与观测站" />
-  <link rel="icon" type="image/svg+xml" href="assets/world/items/explorer.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/world/items/grass.svg" />
   <script>
-    // Apply the saved world before the browser requests the landscape.
     const systemTheme = matchMedia('(prefers-color-scheme: dark)');
     let savedWorld;
     try { savedWorld = localStorage.getItem('world'); } catch {}
     document.documentElement.dataset.world = savedWorld || (systemTheme.matches ? 'night' : 'day');
   </script>
-  <script src="assets/site.js" defer></script>
-  <script src="assets/blocks.js" defer></script>
-  <link rel="stylesheet" href="assets/style.css?v=world" />
+  <script src="assets/site.js?v=academic" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=academic" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,24 +38,19 @@
   <a class="skip" href="#biography">跳到个人简介</a>
   <header class="masthead">
     <div class="wrap">
-      <a href="#top" class="brand">
-        <img src="assets/world/items/explorer.svg" width="36" height="36" alt="" />
-        段启超
+      <a href="#top" class="brand" aria-label="段启超的个人主页">
+        <img src="assets/world/items/grass.svg" width="24" height="24" alt="" />
+        <span lang="en">Qichao Duan</span>
       </a>
       <nav id="navigation" aria-label="站内导航">
+        <a href="#education">教育经历</a>
+        <a href="#honors">荣誉与奖励</a>
         <a href="#projects">研究项目</a>
         <a href="#research">论文与成果</a>
-        <a href="#education">教育经历</a>
         <a href="#services">任职与服务</a>
         <a href="#contact">联系方式</a>
       </nav>
       <div class="tools">
-        <a class="github" href="https://github.com/DuanQiChao888" aria-label="GitHub 个人资料">
-          <svg width="21" height="21" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82A7.65 7.65 0 0 1 8 3.71c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.74.54 1.5l-.01 2.33c0 .21.15.46.55.38A8.02 8.02 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
         <button id="theme" type="button" hidden aria-label="切换昼夜">
           <svg class="moon" width="22" height="22" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
             <path fill="#263649" d="M6 1h3v2H7v5h2v2h4V8h2v4h-2v2h-3v1H5v-1H3v-2H1V5h2V3h3z"/>
@@ -77,58 +68,69 @@
       </div>
     </div>
   </header>
-  <main>
-    <div class="landscape">
-      <nav class="hud" aria-label="物品栏">
-        <img class="status" src="assets/world/status.svg" width="1200" height="69" alt="" />
-        <div class="hotbar">
-          <a href="#biography" aria-label="指南针 · 个人简介"><img src="assets/world/items/compass.svg" alt="" />主页</a>
-          <a href="#projects" aria-label="草方块 · 单图三维建模"><img src="assets/world/items/grass.svg" alt="" />建模</a>
-          <a href="#trace" aria-label="红石火把 · 图像隐写检测"><img src="assets/world/items/torch.svg" alt="" />隐写</a>
-          <a href="#research" aria-label="靶心 · 交通标志检测"><img src="assets/world/items/target.svg" alt="" />检测</a>
-          <a href="https://github.com/DuanQiChao888?tab=repositories" aria-label="钻石镐 · 所有仓库 ↗"><img src="assets/world/items/pickaxe.svg" alt="" />仓库</a>
-          <a href="#education" aria-label="附魔书 · 教育经历"><img src="assets/world/items/book.svg" alt="" />教育</a>
-          <a href="#honors" aria-label="金杯 · 荣誉与奖励"><img src="assets/world/items/trophy.svg" alt="" />荣誉</a>
-          <a href="#services" aria-label="治疗药水 · 任职与服务"><img src="assets/world/items/potion.svg" alt="" />服务</a>
-          <a href="#contact" aria-label="传送珍珠 · 联系方式"><img src="assets/world/items/pearl.svg" alt="" />联系</a>
-        </div>
-      </nav>
-    </div>
+  <main class="wrap">
+    <header id="biography">
+      <h1>段启超 <span lang="en">Qichao Duan</span></h1>
+      <p class="role">中国科学技术大学 · 电子信息硕士研究生</p>
+      <p>我研究计算机视觉，做过交通标志检测和图像隐写检测。最近我在做单图三维重建，想弄清楚模型还原物体背面时，哪些细节能从输入的那张照片里得到验证。</p>
+      <div class="links">
+        <a href="https://github.com/DuanQiChao888">GitHub ↗</a>
+        <a href="assets/Duan_Qichao_CV_2026_08_18.pdf" rel="nofollow" download>中文简历（PDF）</a>
+        <a href="#contact">联系我</a>
+      </div>
+    </header>
 
-    <div class="wrap">
-      <header id="biography" class="intro">
-        <div class="portrait">
-          <img src="assets/profile.svg" alt="段启超的素描头像" width="270" height="336" />
-          <img class="gem" src="assets/world/items/gem.svg" width="36" height="36" alt="" />
+    <section id="education">
+      <h2><img src="assets/world/items/book.svg" alt="" />教育经历</h2>
+      <div>
+        <div class="school">
+          <h3>中国科学技术大学</h3>
+          <span class="meta">2026 至今</span>
+          <p>电子信息 · 硕士研究生 · 保研（预推免）</p>
         </div>
-        <div class="bio">
-          <h1>段启超 <span lang="en">Qichao Duan</span></h1>
-          <p class="role">中国科学技术大学<span>电子信息硕士研究生</span></p>
-          <p>我研究计算机视觉，最近在做单图三维重建。只给模型看一张照片，它重建出的物体背面，有多少细节能从这张照片里得到验证？</p>
-          <div class="actions">
-            <a class="button primary" href="#contact"><img src="assets/world/items/letter.svg" alt="" />联系我</a>
-            <a class="button" href="assets/Duan_Qichao_CV_2026_08_18.pdf" rel="nofollow" download><img src="assets/world/items/scroll.svg" alt="" />下载简历 <span lang="en">PDF</span></a>
-          </div>
+        <div class="school">
+          <h3>华中农业大学</h3>
+          <span class="meta">2022 至 2026</span>
+          <p>信息学院 · 信息与计算科学 · 学士</p>
+          <p class="meta">本科科研指导　<a href="https://eriche2016.github.io/">何新卫 ↗</a></p>
         </div>
-        <figure id="puzzle">
-          <figcaption>只有 7 块？</figcaption>
-          <div class="scene"><img src="assets/world/blocks/front.svg" width="132" height="100" alt="从正面看到四列方块，高度分别为 1、2、3、1" /></div>
-          <button type="button" hidden>转到背面</button>
-          <p aria-live="polite">正面能看到 7 块，背面呢？</p>
-        </figure>
-      </header>
+      </div>
+    </section>
 
-      <section id="projects">
-        <h2 class="banner" aria-label="研究项目"><img src="assets/world/mineshaft.webp" width="1983" height="263" alt="研究项目" /></h2>
+    <section id="honors">
+      <h2><img src="assets/world/items/trophy.svg" alt="" />荣誉与奖励</h2>
+      <div>
+        <h3>华中农业大学校内荣誉</h3>
+        <ul>
+          <li>优秀毕业生、毕业生三好学生</li>
+          <li>校级三好学生、优秀学委、优秀寝室长、<span>优秀团员、优秀志愿者</span></li>
+          <li>本科毕业论文创新奖、本科毕业优秀论文</li>
+        </ul>
+        <h3>竞赛获奖</h3>
+        <ul>
+          <li>2025 年中国机器人及人工智能大赛湖北省优秀奖（队长、计算机视觉模块负责人）</li>
+          <li>2025 年“挑战杯”全国大学生课外学术<span>科技作品竞赛优秀奖</span>（核心算法设计）</li>
+          <li>2025 年蓝桥杯全国软件和信息技术<span>专业人才大赛湖北省优秀奖</span>（队长）</li>
+          <li>2025 年全国大学生英语竞赛（NECCS）<span>C 类二等奖</span></li>
+          <li>2024 年美国大学生数学建模竞赛（MCM/ICM）S 奖（队长）</li>
+          <li>2023 年全国大学生英语听力大赛一等奖</li>
+          <li>华中农业大学“神农杯”三等奖<span>（垃圾分类识别系统）</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2><img src="assets/world/items/pickaxe.svg" alt="" />研究项目</h2>
+      <div>
         <article>
-          <h3><img src="assets/world/items/grass.svg" alt="" /><a href="https://github.com/DuanQiChao888/single-view-3d-geometry">单图三维建模中的可见与不可见表面</a></h3>
+          <h3><a href="https://github.com/DuanQiChao888/single-view-3d-geometry">单图三维建模中的可见与不可见表面</a></h3>
           <p>实心圆柱和底部有盲孔的圆柱，从侧面看轮廓完全一样。我用这组对照检验轮廓能约束哪些结构，再用扫描模型分别评估可见面的深度和遮挡面的形状。</p>
           <div class="resources">
             <a href="https://github.com/DuanQiChao888/single-view-3d-geometry">项目代码 ↗</a>
             <a href="https://github.com/DuanQiChao888/single-view-3d-geometry/blob/main/REPRODUCE.md">复现实验 ↗</a>
           </div>
           <details class="workbench">
-            <summary><img src="assets/world/items/table.svg" alt="" />实验工作台<span class="meta">3 组实验</span></summary>
+            <summary>查看三组实验</summary>
             <ul>
               <li><a href="https://github.com/DuanQiChao888/single-view-3d-geometry/tree/main/geometry">轮廓几何 ↗</a>增加观察角度，能消除哪些形状歧义？</li>
               <li><a href="https://github.com/DuanQiChao888/single-view-3d-geometry/tree/main/depth">单目深度 ↗</a>改变物体表面的明暗，深度预测会怎样变化？</li>
@@ -137,7 +139,7 @@
           </details>
         </article>
         <article id="trace">
-          <h3><img src="assets/world/items/torch.svg" alt="" /><a href="https://github.com/DuanQiChao888/CoTraceNet">CoTraceNet-Hier 单图空间域隐写检测</a></h3>
+          <h3><a href="https://github.com/DuanQiChao888/CoTraceNet">CoTraceNet-Hier · 单图空间域隐写检测</a></h3>
           <p>我从灰度图像的残差中提取全局与局部统计特征，判断图像里是否藏有信息。在 BOSSbase 上，我比较了训练和测试使用相同或不同隐写算法时的检测表现。仓库还收录了 ShuffleBANet 的独立复现实验。</p>
           <div class="resources">
             <a href="https://github.com/DuanQiChao888/CoTraceNet">项目代码 ↗</a>
@@ -145,24 +147,26 @@
           </div>
         </article>
         <article id="skills">
-          <h3><img src="assets/world/items/gem.svg" alt="" />少样本异常检测</h3>
+          <h3>少样本异常检测</h3>
           <p class="meta">2023.05 至 2025.06 · 本科科研小组</p>
           <p>参与基于提示学习的异常检测实验，使用 PyTorch 实现模型，对比注意力模块在少样本设置下的作用。</p>
-          <details>
-            <summary><img src="assets/world/chest.svg" alt="" />其他项目与实践</summary>
-            <ul>
-              <li><strong>动物关键点检测</strong>　探索视觉语言模型中的语义信息能否帮助定位动物姿态关键点。</li>
-              <li><strong><a href="https://github.com/DuanQiChao888/kaggle-CIFAR-10-Object-Recognition-in-Images">CIFAR-10 图像分类 ↗</a></strong>　用 Transformer 融合两路 ResNet34 提取的图像特征。</li>
-              <li><strong><a href="https://github.com/DuanQiChao888/Application-of-Cluster-Analysis-to-the-Evaluation-of-College-Students-Comprehensive-Quality">本科毕业设计 ↗</a></strong>　比较三学年综合素质评价数据的聚类方法，并用重采样检验分组的稳定性。</li>
-              <li><strong>扶沟县财政局</strong>　实习期间清洗和整理预算数据，参与预算预测建模。</li>
-              <li><strong>垃圾分类识别系统</strong>　负责图像识别流程的实现与调试，项目获华中农业大学“神农杯”三等奖。</li>
-            </ul>
-          </details>
         </article>
-      </section>
+        <details>
+          <summary>其他项目与实践</summary>
+          <ul>
+            <li><strong>动物关键点检测</strong>　探索视觉语言模型中的语义信息能否帮助定位动物姿态关键点。</li>
+            <li><strong><a href="https://github.com/DuanQiChao888/kaggle-CIFAR-10-Object-Recognition-in-Images">CIFAR-10 图像分类 ↗</a></strong>　用 Transformer 融合两路 ResNet34 提取的图像特征。</li>
+            <li><strong><a href="https://github.com/DuanQiChao888/Application-of-Cluster-Analysis-to-the-Evaluation-of-College-Students-Comprehensive-Quality">本科毕业设计 ↗</a></strong>　比较三学年综合素质评价数据的聚类方法，并用重采样检验分组的稳定性。</li>
+            <li><strong>扶沟县财政局</strong>　实习期间清洗和整理预算数据，参与预算预测建模。</li>
+            <li><strong>垃圾分类识别系统</strong>　负责图像识别流程的实现与调试，项目获华中农业大学“神农杯”三等奖。</li>
+          </ul>
+        </details>
+      </div>
+    </section>
 
-      <section id="research">
-        <h2><img src="assets/world/items/target.svg" alt="" />论文与成果</h2>
+    <section id="research">
+      <h2><img src="assets/world/items/scroll.svg" alt="" />论文与成果</h2>
+      <div>
         <article>
           <h3 lang="en"><a href="https://doi.org/10.1109/CISAT66811.2025.11181953">Optimization of YOLOv8 algorithm for traffic sign object detection based on MBCA and C2f AKConv module</a></h3>
           <p class="meta" lang="en"><strong>Qichao Duan</strong>, Pengju Han · CISAT 2025 · pp. 794–798</p>
@@ -174,62 +178,28 @@
           <p class="meta">软件著作权 · 2025 · 登记号 2025SR0923992</p>
           <p>负责系统核心识别流程的设计与实现。</p>
         </article>
-      </section>
-
-      <div class="banner"><img src="assets/world/library.webp" width="1983" height="261" loading="lazy" alt="" /></div>
-      <div class="about">
-        <section id="education">
-          <h2><img src="assets/world/items/book.svg" alt="" />教育经历</h2>
-          <div class="history">
-            <p class="meta">2026 至今</p>
-            <h3>中国科学技术大学</h3>
-            <p>电子信息 · 硕士研究生</p>
-            <p class="meta">保研（预推免）</p>
-          </div>
-          <div class="history">
-            <p class="meta">2022 至 2026</p>
-            <h3>华中农业大学</h3>
-            <p>信息学院 · 信息与计算科学 · 学士</p>
-            <p class="meta">本科科研指导　<a href="https://eriche2016.github.io/">何新卫 ↗</a></p>
-          </div>
-        </section>
-        <section id="honors">
-          <h2><img src="assets/world/items/trophy.svg" alt="" />荣誉与奖励</h2>
-          <ul>
-            <li>华中农业大学优秀毕业生、本科毕业论文创新奖、本科毕业优秀论文。</li>
-            <li>2025 年中国机器人及人工智能大赛湖北省优秀奖，担任队长和计算机视觉模块负责人。同年获“挑战杯”优秀奖，负责核心算法设计。</li>
-            <li>2025 年蓝桥杯湖北省优秀奖、2024 年美国大学生数学建模竞赛 S 奖，均担任队长。</li>
-            <li>2025 年全国大学生英语竞赛 C 类二等奖、2023 年全国大学生英语听力大赛一等奖。</li>
-          </ul>
-        </section>
-        <section id="services">
-          <h2><img src="assets/world/items/potion.svg" alt="" />任职与服务</h2>
-          <p><img src="assets/world/items/banner.svg" alt="" />现任智能所班长、周口市青年推介官。</p>
-          <p><img src="assets/world/items/sapling.svg" alt="" />“一起云支教”长期志愿者，河南蓝天救援队志愿者，曾参与河南抗洪救灾。</p>
-        </section>
       </div>
+    </section>
 
-      <section id="contact">
-        <div class="banner"><img src="assets/world/portal.webp" width="1983" height="264" alt="" /></div>
-        <div class="contact-body">
-          <div>
-            <h2><img src="assets/world/items/pearl.svg" alt="" />联系方式</h2>
-            <dl>
-              <div><dt>校内邮箱</dt><dd>qcDuan [at] mail.ustc.edu.cn</dd></div>
-              <div><dt>个人邮箱</dt><dd>duanqichao888 [at] gmail.com</dd></div>
-            </dl>
-          </div>
-          <div class="actions">
-            <a class="button" href="https://github.com/DuanQiChao888"><img src="assets/world/items/pickaxe.svg" alt="" />GitHub ↗</a>
-            <a class="button" href="assets/Duan_Qichao_CV_2026_08_18.pdf" rel="nofollow" download><img src="assets/world/items/scroll.svg" alt="" />下载中文简历</a>
-          </div>
-        </div>
-      </section>
-      <footer>
-        <span>© 段启超 · Qichao Duan</span>
-        <a href="#top"><img src="assets/world/items/compass.svg" alt="" />回到顶部 ↑</a>
-      </footer>
-    </div>
+    <section id="services">
+      <h2><img src="assets/world/items/sapling.svg" alt="" />任职与服务</h2>
+      <div>
+        <p>现任智能所班长、周口市青年推介官。</p>
+        <p>我长期参与“一起云支教”，也是河南蓝天救援队志愿者，曾获河南抗洪救灾“优秀志愿者”称号。</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2><img src="assets/world/items/letter.svg" alt="" />联系方式</h2>
+      <dl>
+        <div><dt>校内邮箱</dt><dd>qcDuan [at] mail.ustc.edu.cn</dd></div>
+        <div><dt>个人邮箱</dt><dd>duanqichao888 [at] gmail.com</dd></div>
+      </dl>
+    </section>
   </main>
+  <footer class="wrap">
+    <span>© 段启超 · Qichao Duan</span>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
 </body>
 </html>
