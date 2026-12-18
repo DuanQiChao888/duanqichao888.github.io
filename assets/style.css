@@ -46,6 +46,7 @@ article p { margin-top: 4px; }
 .meta { color: var(--muted); font-size: 0.9rem; }
 .history { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 12px; }
 .history > .meta { font-variant-numeric: tabular-nums; }
+.history h3 small { display: inline-block; font-weight: 400; }
 details { margin-top: 16px; }
 summary { color: var(--link); cursor: pointer; }
 ul { padding-left: 1.3rem; margin-block: 0; }
